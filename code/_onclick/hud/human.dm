@@ -242,6 +242,9 @@
 		if(H.r_hand)
 			H.r_hand.screen_loc = (r_hand_hud_object?.icon_state == "hand_double") ? ui_datum.ui_item_middle : ui_datum.hud_slot_offset(H.r_hand, ui_datum.ui_item_rhand)
 			screenmob.client.add_to_screen(H.r_hand)
+			r_hand_hud_object?.overlays.Cut()
+		else if(r_hand_hud_object && !length(r_hand_hud_object.overlays))
+			r_hand_hud_object.overlays += "hand_r"
 		r_hand_hud_mirror?.sync_item(H.r_hand)
 		if(!H.r_hand && r_hand_hud_mirror && !length(r_hand_hud_mirror.overlays))
 			r_hand_hud_mirror.overlays += "hand_r"
@@ -249,6 +252,9 @@
 		if(H.l_hand)
 			H.l_hand.screen_loc = (l_hand_hud_object?.icon_state == "hand_double") ? ui_datum.ui_item_middle : ui_datum.hud_slot_offset(H.l_hand, ui_datum.ui_item_lhand)
 			screenmob.client.add_to_screen(H.l_hand)
+			l_hand_hud_object?.overlays.Cut()
+		else if(l_hand_hud_object && !length(l_hand_hud_object.overlays))
+			l_hand_hud_object.overlays += "hand_l"
 		l_hand_hud_mirror?.sync_item(H.l_hand)
 		if(!H.l_hand && l_hand_hud_mirror && !length(l_hand_hud_mirror.overlays))
 			l_hand_hud_mirror.overlays += "hand_l"
